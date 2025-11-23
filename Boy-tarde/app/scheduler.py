@@ -1,6 +1,6 @@
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from app.services.binance_service import obtener_datos_binance
-from app.services.moneda_service import guardar_moneda
+from app.services.moneda_service import MonedaService
 from app.db.database import SessionLocal
 
 SYMBOLS = ["BTCUSDT", "ETHUSDT"]
@@ -10,7 +10,7 @@ def tarea_actualizar():
 
     for symbol in SYMBOLS:
         data = obtener_datos_binance(symbol)
-        guardar_moneda(db, data)
+        MonedaService.guardar_moneda(db, data)
 
     db.close()
 

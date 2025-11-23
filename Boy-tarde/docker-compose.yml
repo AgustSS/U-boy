@@ -5,7 +5,7 @@ services:
     build: .
     container_name: crypto_api
     environment:
-      - DATABASE_PATH=/app/data/crypto.db
+      - DATABASE_PATH=/app/crypto.db
       - BINANCE_KEY=${BINANCE_KEY}
       - BINANCE_SECRET=${BINANCE_SECRET}
     volumes:
