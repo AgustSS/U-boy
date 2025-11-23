@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-binance
+SQLAlchemy
+pydantic
+pydantic-settings
+python-dotenv
+apscheduler

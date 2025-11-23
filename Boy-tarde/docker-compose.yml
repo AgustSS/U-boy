@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  crypto_api:
+    build: .
+    container_name: crypto_api
+    environment:
+      - DATABASE_PATH=/app/data/crypto.db
+      - BINANCE_KEY=${BINANCE_KEY}
+      - BINANCE_SECRET=${BINANCE_SECRET}
+    volumes:
+      - ./data:/app/data   # Persistencia local de SQLite
+    ports:
+      - "8000:8000"
+    restart: always
