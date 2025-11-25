@@ -24,10 +24,8 @@ def descargar_data(symbol="BTCUSDT", interval=Client.KLINE_INTERVAL_1MINUTE, dia
     df["volume"] = df["volume"].astype(float)
     df["open_time"] = pd.to_datetime(df["open_time"], unit='ms')
 
-    df.to_csv("train_data.csv", index=False)
-    print("✔️ Datos guardados en train_data.csv")
+    df.to_csv("app/red_neuronal/train_data.csv", index=False)
 
     return df
 
-if __name__ == "__main__":
-    descargar_data()
+descargar_data()
