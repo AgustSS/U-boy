@@ -20,6 +20,4 @@ def get_db():
 @router.post("/actualizar/{symbol}")
 def actualizar(symbol: str, db:Session = Depends(get_db)):
 
-    data = obtener_datos_binance(symbol)
-    moneda.guardar_moneda(db, data)
-    return {"status": "ok", "symbol": symbol}
+    return obtener_datos_binance(db, symbol)
